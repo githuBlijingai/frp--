@@ -65,6 +65,18 @@ func validateXTCPVisitorConfig(c *v1.XTCPVisitorConfig) error {
 		if err := validatePQAuthConfig(c.PQAuth); err != nil {
 			return err
 		}
+		switch c.PQCOnFailure {
+		case "", "strict":
+		case "relay":
+			// A relay fallback is only meaningful when one is configured.
+			if c.FallbackTo == "" {
+				return errors.New("pqcOnFailure \"relay\" requires fallbackTo to name the relay visitor")
+			}
+		default:
+			return fmt.Errorf("pqcOnFailure must be \"strict\" or \"relay\", got %q", c.PQCOnFailure)
+		}
+	} else if c.PQCOnFailure != "" {
+		return errors.New("pqcOnFailure requires pqAuth")
 	}
 	return nil
 }

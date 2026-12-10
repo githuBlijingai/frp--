@@ -157,6 +157,15 @@ type XTCPVisitorConfig struct {
 	// the visitor presents its own Ed25519 key and accepts the proxier only
 	// if the proxier presents the pinned key.
 	PQAuth *PQAuthConfig `json:"pqAuth,omitempty"`
+
+	// PosePolicy decides what happens when the authenticated direct tunnel
+	// cannot be established. Leave empty for the safe default: refuse the
+	// connection. Setting it to "relay" allows falling back to a relayed
+	// visitor, but that path is not end-to-end protected and is logged as a
+	// security downgrade on every connection.
+	//
+	// Valid values: "" (same as "strict"), "strict", "relay".
+	PQCOnFailure string `json:"pqcOnFailure,omitempty"`
 }
 
 func (c *XTCPVisitorConfig) Complete() {

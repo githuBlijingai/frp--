@@ -169,7 +169,29 @@ can do that.
 - Peers must run the same fork. An upstream frpc does not present an Ed25519
   certificate and cannot satisfy a pin.
 
-## 8. Verification
+## 8. Fallback policy
+
+A pinned tunnel can fail to establish: the peer may be unreachable, behind a
+symmetric NAT, or presenting the wrong key. What happens next is a policy
+decision, because the only alternative path is a relayed visitor and a relay
+is **not** end-to-end authenticated — frps sees that traffic.
+
+Set `pqcOnFailure` on the visitor:
+
+| Value | Behaviour |
+| --- | --- |
+| `"strict"` / unset (default) | Refuse the connection. Nothing is relayed. |
+| `"relay"` | Fall back to `fallbackTo`, and log a `SECURITY DOWNGRADE` warning for every affected connection. |
+
+`"relay"` requires `fallbackTo` to name the relay visitor; the combination is
+rejected at validation otherwise. `pqcOnFailure` without `pqAuth` is also
+rejected: it would ask for a policy that has nothing to protect.
+
+The default is strict on purpose. A fallback that activates silently turns an
+authenticated tunnel into an unauthenticated one without anyone noticing, so
+it must be an explicit, visible choice.
+
+## 9. Verification
 
 ```
 go test -tags noweb ./pkg/transport/ ./pkg/config/... ./client/... ./server/...

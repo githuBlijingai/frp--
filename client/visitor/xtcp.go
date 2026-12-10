@@ -176,9 +176,26 @@ func (sv *XTCPVisitor) handleConn(userConn net.Conn) {
 		xl.Errorf("open tunnel error: %v", err)
 		tunnelErr = err
 
-		// no fallback, just return
+		// no fallback configured, just return
 		if sv.cfg.FallbackTo == "" {
 			return
+		}
+
+		// With post-quantum authentication enabled the default is to refuse:
+		// a relayed connection is not end-to-end authenticated, so silently
+		// using it would defeat the point of pinning. The operator has to opt
+		// in explicitly with pqcOnFailure = "relay".
+		if sv.cfg.PQAuth != nil && sv.cfg.PQCOnFailure != "relay" {
+			xl.Warnf("pq auth: refusing to fall back to %s because the relayed path is not end-to-end authenticated; set pqcOnFailure = \"relay\" to allow it",
+				sv.cfg.FallbackTo)
+			return
+		}
+
+		if sv.cfg.PQAuth != nil {
+			// Make the downgrade loud and auditable: every connection that
+			// leaves the authenticated tunnel is recorded.
+			xl.Warnf("SECURITY DOWNGRADE: pq auth direct tunnel failed, relaying via %s; this connection is NOT end-to-end authenticated: %v",
+				sv.cfg.FallbackTo, err)
 		}
 
 		xl.Debugf("try to transfer connection to visitor: %s", sv.cfg.FallbackTo)
