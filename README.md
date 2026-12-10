@@ -6,6 +6,22 @@
 
 [README](README.md) | [中文文档](README_zh.md)
 
+> ## ⚠️ This is a hardened fork
+>
+> This repository is a fork of [fatedier/frp](https://github.com/fatedier/frp)
+> that adds **mutual authentication and a pinned post-quantum key exchange to
+> the xtcp data plane**. Upstream encrypts that traffic but never verifies who
+> is on the other end.
+>
+> * New frpc config blocks: `pqAuth`, `pqcOnFailure`
+> * `pqAuth` requires `type = "xtcp"` and `protocol = "quic"`
+> * Peers must run this fork; upstream frpc cannot satisfy a pin
+> * Opt-in: without `pqAuth` the behaviour is unchanged
+>
+> **Read [doc/design/pq-xtcp-quickstart.md](doc/design/pq-xtcp-quickstart.md)
+> before deploying.** Design rationale is in
+> [doc/design/pq-xtcp-auth.md](doc/design/pq-xtcp-auth.md).
+
 ## Sponsors
 
 frp is an open source project with its ongoing development made possible entirely by the support of our awesome sponsors. If you'd like to join them, please consider [sponsoring frp's development](https://github.com/sponsors/fatedier).
