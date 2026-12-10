@@ -26,11 +26,11 @@ import (
 	"strings"
 	"time"
 
-	v1 "github.com/fatedier/frp/pkg/config/v1"
-	"github.com/fatedier/frp/pkg/metrics/mem"
-	httppkg "github.com/fatedier/frp/pkg/util/http"
-	"github.com/fatedier/frp/server/http/model"
-	"github.com/fatedier/frp/server/registry"
+	v1 "github.com/githuBlijingai/frp-pq/pkg/config/v1"
+	"github.com/githuBlijingai/frp-pq/pkg/metrics/mem"
+	httppkg "github.com/githuBlijingai/frp-pq/pkg/util/http"
+	"github.com/githuBlijingai/frp-pq/server/http/model"
+	"github.com/githuBlijingai/frp-pq/server/registry"
 )
 
 const (

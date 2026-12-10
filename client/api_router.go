@@ -17,10 +17,10 @@ package client
 import (
 	"net/http"
 
-	adminapi "github.com/fatedier/frp/client/http"
-	"github.com/fatedier/frp/client/proxy"
-	httppkg "github.com/fatedier/frp/pkg/util/http"
-	netpkg "github.com/fatedier/frp/pkg/util/net"
+	adminapi "github.com/githuBlijingai/frp-pq/client/http"
+	"github.com/githuBlijingai/frp-pq/client/proxy"
+	httppkg "github.com/githuBlijingai/frp-pq/pkg/util/http"
+	netpkg "github.com/githuBlijingai/frp-pq/pkg/util/net"
 )
 
 func (svr *Service) registerRouteHandlers(helper *httppkg.RouterRegisterHelper) {

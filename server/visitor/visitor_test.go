@@ -21,8 +21,8 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/fatedier/frp/pkg/proto/wire"
-	"github.com/fatedier/frp/pkg/util/util"
+	"github.com/githuBlijingai/frp-pq/pkg/proto/wire"
+	"github.com/githuBlijingai/frp-pq/pkg/util/util"
 )
 
 func TestManagerNewConnCarriesWireProtocolAndUDPPacketCodec(t *testing.T) {

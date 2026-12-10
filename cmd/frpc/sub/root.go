@@ -28,14 +28,14 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/fatedier/frp/client"
-	"github.com/fatedier/frp/pkg/config"
-	"github.com/fatedier/frp/pkg/config/source"
-	v1 "github.com/fatedier/frp/pkg/config/v1"
-	"github.com/fatedier/frp/pkg/config/v1/validation"
-	"github.com/fatedier/frp/pkg/policy/security"
-	"github.com/fatedier/frp/pkg/util/log"
-	"github.com/fatedier/frp/pkg/util/version"
+	"github.com/githuBlijingai/frp-pq/client"
+	"github.com/githuBlijingai/frp-pq/pkg/config"
+	"github.com/githuBlijingai/frp-pq/pkg/config/source"
+	v1 "github.com/githuBlijingai/frp-pq/pkg/config/v1"
+	"github.com/githuBlijingai/frp-pq/pkg/config/v1/validation"
+	"github.com/githuBlijingai/frp-pq/pkg/policy/security"
+	"github.com/githuBlijingai/frp-pq/pkg/util/log"
+	"github.com/githuBlijingai/frp-pq/pkg/util/version"
 )
 
 var (
@@ -58,7 +58,7 @@ func init() {
 
 var rootCmd = &cobra.Command{
 	Use:   "frpc",
-	Short: "frpc is the client of frp (https://github.com/fatedier/frp)",
+	Short: "frpc is the client of frp (https://github.com/githuBlijingai/frp-pq)",
 	RunE: func(cmd *cobra.Command, args []string) error {
 		if showVersion {
 			fmt.Println(version.Full())

@@ -21,7 +21,7 @@ import (
 	"io"
 	"reflect"
 
-	"github.com/fatedier/frp/pkg/proto/wire"
+	"github.com/githuBlijingai/frp-pq/pkg/proto/wire"
 )
 
 const (

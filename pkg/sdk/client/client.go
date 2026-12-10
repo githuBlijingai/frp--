@@ -11,8 +11,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/fatedier/frp/client/http/model"
-	httppkg "github.com/fatedier/frp/pkg/util/http"
+	"github.com/githuBlijingai/frp-pq/client/http/model"
+	httppkg "github.com/githuBlijingai/frp-pq/pkg/util/http"
 )
 
 type Client struct {

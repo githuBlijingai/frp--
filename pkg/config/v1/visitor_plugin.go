@@ -17,7 +17,7 @@ package v1
 import (
 	"reflect"
 
-	"github.com/fatedier/frp/pkg/util/jsonx"
+	"github.com/githuBlijingai/frp-pq/pkg/util/jsonx"
 )
 
 const (

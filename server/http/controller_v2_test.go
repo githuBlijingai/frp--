@@ -26,13 +26,13 @@ import (
 
 	"github.com/gorilla/mux"
 
-	"github.com/fatedier/frp/pkg/config/types"
-	v1 "github.com/fatedier/frp/pkg/config/v1"
-	"github.com/fatedier/frp/pkg/metrics/mem"
-	httppkg "github.com/fatedier/frp/pkg/util/http"
-	"github.com/fatedier/frp/server/http/model"
-	serverproxy "github.com/fatedier/frp/server/proxy"
-	"github.com/fatedier/frp/server/registry"
+	"github.com/githuBlijingai/frp-pq/pkg/config/types"
+	v1 "github.com/githuBlijingai/frp-pq/pkg/config/v1"
+	"github.com/githuBlijingai/frp-pq/pkg/metrics/mem"
+	httppkg "github.com/githuBlijingai/frp-pq/pkg/util/http"
+	"github.com/githuBlijingai/frp-pq/server/http/model"
+	serverproxy "github.com/githuBlijingai/frp-pq/server/proxy"
+	"github.com/githuBlijingai/frp-pq/server/registry"
 )
 
 type v2EnvelopeForTest[T any] struct {

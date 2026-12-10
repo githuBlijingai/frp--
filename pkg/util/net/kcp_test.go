@@ -64,7 +64,7 @@ func TestKCPListenerCloseCancelsPendingHandoff(t *testing.T) {
 	var loopID string
 	require.Eventually(t, func() bool {
 		for stack := range strings.SplitSeq(kcpGoroutineDump(t), "\n\n") {
-			if !strings.Contains(stack, "github.com/fatedier/frp/pkg/util/net.ListenKcp.func1()") ||
+			if !strings.Contains(stack, "github.com/githuBlijingai/frp-pq/pkg/util/net.ListenKcp.func1()") ||
 				strings.Contains(stack, "github.com/xtaci/kcp-go/v5.(*Listener).AcceptKCP(") {
 				continue
 			}

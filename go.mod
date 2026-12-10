@@ -1,4 +1,4 @@
-module github.com/fatedier/frp
+module github.com/githuBlijingai/frp-pq
 
 go 1.26.0
 

@@ -25,11 +25,11 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	clientproxy "github.com/fatedier/frp/client/proxy"
-	"github.com/fatedier/frp/pkg/auth"
-	v1 "github.com/fatedier/frp/pkg/config/v1"
-	"github.com/fatedier/frp/pkg/msg"
-	"github.com/fatedier/frp/pkg/proto/wire"
+	clientproxy "github.com/githuBlijingai/frp-pq/client/proxy"
+	"github.com/githuBlijingai/frp-pq/pkg/auth"
+	v1 "github.com/githuBlijingai/frp-pq/pkg/config/v1"
+	"github.com/githuBlijingai/frp-pq/pkg/msg"
+	"github.com/githuBlijingai/frp-pq/pkg/proto/wire"
 )
 
 func TestControlPropagatesBinaryUDPPacketCodecToWorkConn(t *testing.T) {

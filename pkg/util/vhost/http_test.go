@@ -14,8 +14,8 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	httppkg "github.com/fatedier/frp/pkg/util/http"
-	netpkg "github.com/fatedier/frp/pkg/util/net"
+	httppkg "github.com/githuBlijingai/frp-pq/pkg/util/http"
+	netpkg "github.com/githuBlijingai/frp-pq/pkg/util/net"
 )
 
 func TestHTTPConnectTunnel(t *testing.T) {

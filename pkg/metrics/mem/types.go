@@ -17,7 +17,7 @@ package mem
 import (
 	"time"
 
-	"github.com/fatedier/frp/pkg/util/metric"
+	"github.com/githuBlijingai/frp-pq/pkg/util/metric"
 )
 
 const (

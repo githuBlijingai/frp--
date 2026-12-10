@@ -27,7 +27,7 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/fatedier/frp/pkg/util/xlog"
+	"github.com/githuBlijingai/frp-pq/pkg/util/xlog"
 )
 
 const testVirtualNetVisitorName = "vnet-visitor"

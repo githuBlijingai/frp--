@@ -36,14 +36,14 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/fatedier/frp/client/proxy"
-	"github.com/fatedier/frp/client/visitor"
-	"github.com/fatedier/frp/pkg/config"
-	"github.com/fatedier/frp/pkg/config/source"
-	v1 "github.com/fatedier/frp/pkg/config/v1"
-	"github.com/fatedier/frp/pkg/msg"
-	"github.com/fatedier/frp/pkg/policy/security"
-	"github.com/fatedier/frp/pkg/transport"
+	"github.com/githuBlijingai/frp-pq/client/proxy"
+	"github.com/githuBlijingai/frp-pq/client/visitor"
+	"github.com/githuBlijingai/frp-pq/pkg/config"
+	"github.com/githuBlijingai/frp-pq/pkg/config/source"
+	v1 "github.com/githuBlijingai/frp-pq/pkg/config/v1"
+	"github.com/githuBlijingai/frp-pq/pkg/msg"
+	"github.com/githuBlijingai/frp-pq/pkg/policy/security"
+	"github.com/githuBlijingai/frp-pq/pkg/transport"
 )
 
 type certificateReloadSender struct{ started chan string }

@@ -18,7 +18,7 @@ import (
 	"net"
 	"strconv"
 
-	"github.com/fatedier/frp/server/ports"
+	"github.com/githuBlijingai/frp-pq/server/ports"
 )
 
 // TCPGroupCtl manages all TCPGroups.

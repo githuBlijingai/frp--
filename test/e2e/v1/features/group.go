@@ -14,13 +14,13 @@ import (
 	"github.com/onsi/ginkgo/v2"
 	"github.com/onsi/gomega"
 
-	"github.com/fatedier/frp/pkg/sdk/client"
-	"github.com/fatedier/frp/pkg/transport"
-	"github.com/fatedier/frp/test/e2e/framework"
-	"github.com/fatedier/frp/test/e2e/framework/consts"
-	"github.com/fatedier/frp/test/e2e/mock/server/httpserver"
-	"github.com/fatedier/frp/test/e2e/mock/server/streamserver"
-	"github.com/fatedier/frp/test/e2e/pkg/request"
+	"github.com/githuBlijingai/frp-pq/pkg/sdk/client"
+	"github.com/githuBlijingai/frp-pq/pkg/transport"
+	"github.com/githuBlijingai/frp-pq/test/e2e/framework"
+	"github.com/githuBlijingai/frp-pq/test/e2e/framework/consts"
+	"github.com/githuBlijingai/frp-pq/test/e2e/mock/server/httpserver"
+	"github.com/githuBlijingai/frp-pq/test/e2e/mock/server/streamserver"
+	"github.com/githuBlijingai/frp-pq/test/e2e/pkg/request"
 )
 
 func waitForProxyStatus(proxyClient *client.Client, proxyName, want string) error {

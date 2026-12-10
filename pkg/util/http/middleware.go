@@ -17,7 +17,7 @@ package http
 import (
 	"net/http"
 
-	"github.com/fatedier/frp/pkg/util/log"
+	"github.com/githuBlijingai/frp-pq/pkg/util/log"
 )
 
 type responseWriter struct {

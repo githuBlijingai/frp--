@@ -24,9 +24,9 @@ import (
 
 	"github.com/gorilla/mux"
 
-	"github.com/fatedier/frp/assets"
-	v1 "github.com/fatedier/frp/pkg/config/v1"
-	netpkg "github.com/fatedier/frp/pkg/util/net"
+	"github.com/githuBlijingai/frp-pq/assets"
+	v1 "github.com/githuBlijingai/frp-pq/pkg/config/v1"
+	netpkg "github.com/githuBlijingai/frp-pq/pkg/util/net"
 )
 
 var (

@@ -16,8 +16,8 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	v1 "github.com/fatedier/frp/pkg/config/v1"
-	"github.com/fatedier/frp/pkg/config/v1/validation"
+	v1 "github.com/githuBlijingai/frp-pq/pkg/config/v1"
+	"github.com/githuBlijingai/frp-pq/pkg/config/v1/validation"
 )
 
 type lifecycleListener struct {
@@ -192,7 +192,7 @@ func countPortManagerWorkers(t *testing.T) int {
 	require.NoError(t, pprof.Lookup("goroutine").WriteTo(&profile, 2))
 	count := 0
 	for stack := range strings.SplitSeq(profile.String(), "\n\n") {
-		if strings.Contains(stack, "github.com/fatedier/frp/server/ports.(*Manager).cleanReservedPortsWorker") {
+		if strings.Contains(stack, "github.com/githuBlijingai/frp-pq/server/ports.(*Manager).cleanReservedPortsWorker") {
 			count++
 		}
 	}

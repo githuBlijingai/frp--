@@ -23,9 +23,9 @@ import (
 	fmux "github.com/fatedier/yamux"
 	"github.com/stretchr/testify/require"
 
-	"github.com/fatedier/frp/pkg/msg"
-	"github.com/fatedier/frp/pkg/proto/wire"
-	"github.com/fatedier/frp/pkg/util/util"
+	"github.com/githuBlijingai/frp-pq/pkg/msg"
+	"github.com/githuBlijingai/frp-pq/pkg/proto/wire"
+	"github.com/githuBlijingai/frp-pq/pkg/util/util"
 )
 
 func TestControlReplacementClosesYamuxSession(t *testing.T) {

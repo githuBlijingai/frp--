@@ -7,12 +7,12 @@ import (
 
 	"github.com/onsi/ginkgo/v2"
 
-	plugin "github.com/fatedier/frp/pkg/plugin/server"
-	"github.com/fatedier/frp/test/e2e/framework"
-	"github.com/fatedier/frp/test/e2e/framework/consts"
-	"github.com/fatedier/frp/test/e2e/mock/server/streamserver"
-	pluginpkg "github.com/fatedier/frp/test/e2e/pkg/plugin"
-	"github.com/fatedier/frp/test/e2e/pkg/request"
+	plugin "github.com/githuBlijingai/frp-pq/pkg/plugin/server"
+	"github.com/githuBlijingai/frp-pq/test/e2e/framework"
+	"github.com/githuBlijingai/frp-pq/test/e2e/framework/consts"
+	"github.com/githuBlijingai/frp-pq/test/e2e/mock/server/streamserver"
+	pluginpkg "github.com/githuBlijingai/frp-pq/test/e2e/pkg/plugin"
+	"github.com/githuBlijingai/frp-pq/test/e2e/pkg/request"
 )
 
 var _ = ginkgo.Describe("[Feature: Bandwidth Limit]", func() {

@@ -20,8 +20,8 @@ import (
 	"os"
 	"path/filepath"
 
-	v1 "github.com/fatedier/frp/pkg/config/v1"
-	"github.com/fatedier/frp/pkg/util/jsonx"
+	v1 "github.com/githuBlijingai/frp-pq/pkg/config/v1"
+	"github.com/githuBlijingai/frp-pq/pkg/util/jsonx"
 )
 
 type StoreSourceConfig struct {

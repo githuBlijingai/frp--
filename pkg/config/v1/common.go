@@ -17,7 +17,7 @@ package v1
 import (
 	"maps"
 
-	"github.com/fatedier/frp/pkg/util/util"
+	"github.com/githuBlijingai/frp-pq/pkg/util/util"
 )
 
 type AuthScope string

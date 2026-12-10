@@ -22,8 +22,8 @@ import (
 	"slices"
 	"strings"
 
-	v1 "github.com/fatedier/frp/pkg/config/v1"
-	utilvalidation "github.com/fatedier/frp/pkg/util/validation"
+	v1 "github.com/githuBlijingai/frp-pq/pkg/config/v1"
+	utilvalidation "github.com/githuBlijingai/frp-pq/pkg/util/validation"
 )
 
 func validateProxyBaseConfigForClient(c *v1.ProxyBaseConfig) error {
