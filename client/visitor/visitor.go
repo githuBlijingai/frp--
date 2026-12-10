@@ -24,15 +24,15 @@ import (
 
 	libio "github.com/fatedier/golib/io"
 
-	v1 "github.com/fatedier/frp/pkg/config/v1"
-	"github.com/fatedier/frp/pkg/msg"
-	"github.com/fatedier/frp/pkg/naming"
-	plugin "github.com/fatedier/frp/pkg/plugin/visitor"
-	"github.com/fatedier/frp/pkg/transport"
-	netpkg "github.com/fatedier/frp/pkg/util/net"
-	"github.com/fatedier/frp/pkg/util/util"
-	"github.com/fatedier/frp/pkg/util/xlog"
-	"github.com/fatedier/frp/pkg/vnet"
+	v1 "github.com/githuBlijingai/frp-pq/pkg/config/v1"
+	"github.com/githuBlijingai/frp-pq/pkg/msg"
+	"github.com/githuBlijingai/frp-pq/pkg/naming"
+	plugin "github.com/githuBlijingai/frp-pq/pkg/plugin/visitor"
+	"github.com/githuBlijingai/frp-pq/pkg/transport"
+	netpkg "github.com/githuBlijingai/frp-pq/pkg/util/net"
+	"github.com/githuBlijingai/frp-pq/pkg/util/util"
+	"github.com/githuBlijingai/frp-pq/pkg/util/xlog"
+	"github.com/githuBlijingai/frp-pq/pkg/vnet"
 )
 
 // Helper wraps some functions for visitor to use.

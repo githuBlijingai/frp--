@@ -25,10 +25,10 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/fatedier/frp/client/proxy"
-	"github.com/fatedier/frp/pkg/config/source"
-	v1 "github.com/fatedier/frp/pkg/config/v1"
-	"github.com/fatedier/frp/pkg/msg"
+	"github.com/githuBlijingai/frp-pq/client/proxy"
+	"github.com/githuBlijingai/frp-pq/pkg/config/source"
+	v1 "github.com/githuBlijingai/frp-pq/pkg/config/v1"
+	"github.com/githuBlijingai/frp-pq/pkg/msg"
 )
 
 // Block proxy construction after the service has read its config snapshot, but

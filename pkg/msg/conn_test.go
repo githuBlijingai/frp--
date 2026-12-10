@@ -20,7 +20,7 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/fatedier/frp/pkg/proto/wire"
+	"github.com/githuBlijingai/frp-pq/pkg/proto/wire"
 )
 
 func TestConnReadWriteMsg(t *testing.T) {

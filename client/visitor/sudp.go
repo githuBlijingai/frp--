@@ -23,11 +23,11 @@ import (
 
 	"github.com/fatedier/golib/errors"
 
-	v1 "github.com/fatedier/frp/pkg/config/v1"
-	"github.com/fatedier/frp/pkg/msg"
-	"github.com/fatedier/frp/pkg/proto/udp"
-	netpkg "github.com/fatedier/frp/pkg/util/net"
-	"github.com/fatedier/frp/pkg/util/xlog"
+	v1 "github.com/githuBlijingai/frp-pq/pkg/config/v1"
+	"github.com/githuBlijingai/frp-pq/pkg/msg"
+	"github.com/githuBlijingai/frp-pq/pkg/proto/udp"
+	netpkg "github.com/githuBlijingai/frp-pq/pkg/util/net"
+	"github.com/githuBlijingai/frp-pq/pkg/util/xlog"
 )
 
 type SUDPVisitor struct {

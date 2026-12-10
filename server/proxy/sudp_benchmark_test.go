@@ -21,8 +21,8 @@ import (
 	"net"
 	"testing"
 
-	"github.com/fatedier/frp/pkg/msg"
-	"github.com/fatedier/frp/pkg/proto/wire"
+	"github.com/githuBlijingai/frp-pq/pkg/msg"
+	"github.com/githuBlijingai/frp-pq/pkg/proto/wire"
 )
 
 type sudpPathBenchmarkCase struct {

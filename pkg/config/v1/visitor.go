@@ -17,8 +17,8 @@ package v1
 import (
 	"reflect"
 
-	"github.com/fatedier/frp/pkg/util/jsonx"
-	"github.com/fatedier/frp/pkg/util/util"
+	"github.com/githuBlijingai/frp-pq/pkg/util/jsonx"
+	"github.com/githuBlijingai/frp-pq/pkg/util/util"
 )
 
 type VisitorTransport struct {
@@ -152,6 +152,20 @@ type XTCPVisitorConfig struct {
 
 	// NatTraversal configuration for NAT traversal
 	NatTraversal *NatTraversalConfig `json:"natTraversal,omitempty"`
+
+	// PQAuth enables mutual authentication of the QUIC data plane. When set,
+	// the visitor presents its own Ed25519 key and accepts the proxier only
+	// if the proxier presents the pinned key.
+	PQAuth *PQAuthConfig `json:"pqAuth,omitempty"`
+
+	// PosePolicy decides what happens when the authenticated direct tunnel
+	// cannot be established. Leave empty for the safe default: refuse the
+	// connection. Setting it to "relay" allows falling back to a relayed
+	// visitor, but that path is not end-to-end protected and is logged as a
+	// security downgrade on every connection.
+	//
+	// Valid values: "" (same as "strict"), "strict", "relay".
+	PQCOnFailure string `json:"pqcOnFailure,omitempty"`
 }
 
 func (c *XTCPVisitorConfig) Complete() {
@@ -167,5 +181,9 @@ func (c *XTCPVisitorConfig) Clone() VisitorConfigurer {
 	out := *c
 	out.VisitorBaseConfig = c.VisitorBaseConfig.Clone()
 	out.NatTraversal = c.NatTraversal.Clone()
+	if c.PQAuth != nil {
+		pq := *c.PQAuth
+		out.PQAuth = &pq
+	}
 	return &out
 }

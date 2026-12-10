@@ -18,7 +18,7 @@ import (
 	"context"
 	"net"
 
-	"github.com/fatedier/frp/pkg/util/vhost"
+	"github.com/githuBlijingai/frp-pq/pkg/util/vhost"
 )
 
 type HTTPSGroupController struct {

@@ -21,7 +21,7 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/fatedier/frp/pkg/policy/security"
+	"github.com/githuBlijingai/frp-pq/pkg/policy/security"
 )
 
 func TestVerifyClientConfigFeatureGates(t *testing.T) {

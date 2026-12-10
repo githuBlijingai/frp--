@@ -20,7 +20,7 @@ import (
 
 	"k8s.io/utils/clock"
 
-	"github.com/fatedier/frp/pkg/util/util"
+	"github.com/githuBlijingai/frp-pq/pkg/util/util"
 )
 
 type BackoffFunc func(previousDuration time.Duration, previousConditionError bool) time.Duration

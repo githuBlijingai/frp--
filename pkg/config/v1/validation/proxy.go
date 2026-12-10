@@ -15,13 +15,15 @@
 package validation
 
 import (
+	"crypto/sha256"
+	"encoding/hex"
 	"errors"
 	"fmt"
 	"slices"
 	"strings"
 
-	v1 "github.com/fatedier/frp/pkg/config/v1"
-	utilvalidation "github.com/fatedier/frp/pkg/util/validation"
+	v1 "github.com/githuBlijingai/frp-pq/pkg/config/v1"
+	utilvalidation "github.com/githuBlijingai/frp-pq/pkg/util/validation"
 )
 
 func validateProxyBaseConfigForClient(c *v1.ProxyBaseConfig) error {
@@ -159,6 +161,27 @@ func validateSTCPProxyConfigForClient(c *v1.STCPProxyConfig) error {
 }
 
 func validateXTCPProxyConfigForClient(c *v1.XTCPProxyConfig) error {
+	return validatePQAuthConfig(c.PQAuth)
+}
+
+// validatePQAuthConfig rejects incomplete post-quantum auth settings. An
+// empty block would otherwise look enabled while providing no authentication.
+func validatePQAuthConfig(c *v1.PQAuthConfig) error {
+	if c == nil {
+		return nil
+	}
+	if c.KeyFile == "" {
+		return errors.New("pqAuth.keyFile is required")
+	}
+	if c.PeerPin == "" {
+		return errors.New("pqAuth.peerPin is required")
+	}
+	if _, err := hex.DecodeString(c.PeerPin); err != nil {
+		return fmt.Errorf("pqAuth.peerPin must be hex: %w", err)
+	}
+	if len(c.PeerPin) != sha256.Size*2 {
+		return fmt.Errorf("pqAuth.peerPin must be %d hex characters", sha256.Size*2)
+	}
 	return nil
 }
 

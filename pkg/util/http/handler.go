@@ -18,7 +18,7 @@ import (
 	"encoding/json"
 	"net/http"
 
-	"github.com/fatedier/frp/pkg/util/log"
+	"github.com/githuBlijingai/frp-pq/pkg/util/log"
 )
 
 type GeneralResponse struct {

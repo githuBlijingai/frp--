@@ -20,9 +20,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/fatedier/frp/pkg/util/log"
-	netpkg "github.com/fatedier/frp/pkg/util/net"
-	"github.com/fatedier/frp/pkg/util/xlog"
+	"github.com/githuBlijingai/frp-pq/pkg/util/log"
+	netpkg "github.com/githuBlijingai/frp-pq/pkg/util/net"
+	"github.com/githuBlijingai/frp-pq/pkg/util/xlog"
 )
 
 type RouteInfo string

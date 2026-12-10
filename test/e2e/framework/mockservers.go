@@ -6,11 +6,11 @@ import (
 	"os"
 	"sync"
 
-	"github.com/fatedier/frp/test/e2e/framework/consts"
-	"github.com/fatedier/frp/test/e2e/mock/server"
-	"github.com/fatedier/frp/test/e2e/mock/server/httpserver"
-	"github.com/fatedier/frp/test/e2e/mock/server/streamserver"
-	"github.com/fatedier/frp/test/e2e/pkg/port"
+	"github.com/githuBlijingai/frp-pq/test/e2e/framework/consts"
+	"github.com/githuBlijingai/frp-pq/test/e2e/mock/server"
+	"github.com/githuBlijingai/frp-pq/test/e2e/mock/server/httpserver"
+	"github.com/githuBlijingai/frp-pq/test/e2e/mock/server/streamserver"
+	"github.com/githuBlijingai/frp-pq/test/e2e/pkg/port"
 )
 
 const (

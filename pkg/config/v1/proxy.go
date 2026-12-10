@@ -19,10 +19,10 @@ import (
 	"reflect"
 	"slices"
 
-	"github.com/fatedier/frp/pkg/config/types"
-	"github.com/fatedier/frp/pkg/msg"
-	"github.com/fatedier/frp/pkg/util/jsonx"
-	"github.com/fatedier/frp/pkg/util/util"
+	"github.com/githuBlijingai/frp-pq/pkg/config/types"
+	"github.com/githuBlijingai/frp-pq/pkg/msg"
+	"github.com/githuBlijingai/frp-pq/pkg/util/jsonx"
+	"github.com/githuBlijingai/frp-pq/pkg/util/util"
 )
 
 type ProxyTransport struct {
@@ -479,6 +479,25 @@ type XTCPProxyConfig struct {
 
 	// NatTraversal configuration for NAT traversal
 	NatTraversal *NatTraversalConfig `json:"natTraversal,omitempty"`
+
+	// PQAuth enables mutual authentication of the QUIC data plane using a
+	// pinned peer public key. When set, the proxier presents its own Ed25519
+	// key to the visitor and accepts a visitor only if the visitor presents
+	// the pinned key. See pkg/transport/pqauth.go.
+	PQAuth *PQAuthConfig `json:"pqAuth,omitempty"`
+}
+
+// PQAuthConfig carries the post-quantum data plane authentication settings.
+// Key exchange is pinned to X25519MLKEM768 by the transport layer; this
+// struct supplies the identity material and the peer trust anchor.
+type PQAuthConfig struct {
+	// KeyFile is the path to the PEM encoded Ed25519 private key. It is
+	// created with mode 0600 when absent. The public key fingerprint of this
+	// key must be configured by the visitor as PeerPin.
+	KeyFile string `json:"keyFile,omitempty"`
+	// PeerPin is the hex SHA-256 of the visitor public key. A visitor whose
+	// key does not hash to this value is rejected.
+	PeerPin string `json:"peerPin,omitempty"`
 }
 
 func (c *XTCPProxyConfig) MarshalToMsg(m *msg.NewProxy) {
@@ -500,6 +519,10 @@ func (c *XTCPProxyConfig) Clone() ProxyConfigurer {
 	out.ProxyBaseConfig = c.ProxyBaseConfig.Clone()
 	out.AllowUsers = slices.Clone(c.AllowUsers)
 	out.NatTraversal = c.NatTraversal.Clone()
+	if c.PQAuth != nil {
+		pq := *c.PQAuth
+		out.PQAuth = &pq
+	}
 	return &out
 }
 

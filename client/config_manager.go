@@ -6,13 +6,13 @@ import (
 	"os"
 	"time"
 
-	"github.com/fatedier/frp/client/configmgmt"
-	"github.com/fatedier/frp/client/proxy"
-	"github.com/fatedier/frp/pkg/config"
-	"github.com/fatedier/frp/pkg/config/source"
-	v1 "github.com/fatedier/frp/pkg/config/v1"
-	"github.com/fatedier/frp/pkg/config/v1/validation"
-	"github.com/fatedier/frp/pkg/util/log"
+	"github.com/githuBlijingai/frp-pq/client/configmgmt"
+	"github.com/githuBlijingai/frp-pq/client/proxy"
+	"github.com/githuBlijingai/frp-pq/pkg/config"
+	"github.com/githuBlijingai/frp-pq/pkg/config/source"
+	v1 "github.com/githuBlijingai/frp-pq/pkg/config/v1"
+	"github.com/githuBlijingai/frp-pq/pkg/config/v1/validation"
+	"github.com/githuBlijingai/frp-pq/pkg/util/log"
 )
 
 type serviceConfigManager struct {

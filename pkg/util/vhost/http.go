@@ -29,8 +29,8 @@ import (
 	libio "github.com/fatedier/golib/io"
 	"github.com/fatedier/golib/pool"
 
-	httppkg "github.com/fatedier/frp/pkg/util/http"
-	"github.com/fatedier/frp/pkg/util/log"
+	httppkg "github.com/githuBlijingai/frp-pq/pkg/util/http"
+	"github.com/githuBlijingai/frp-pq/pkg/util/log"
 )
 
 var ErrNoRouteFound = errors.New("no route found")

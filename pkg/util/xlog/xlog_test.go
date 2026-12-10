@@ -21,7 +21,7 @@ import (
 	goliblog "github.com/fatedier/golib/log"
 	"github.com/stretchr/testify/require"
 
-	frplog "github.com/fatedier/frp/pkg/util/log"
+	frplog "github.com/githuBlijingai/frp-pq/pkg/util/log"
 )
 
 func TestPrefixIsNotPartOfFormatString(t *testing.T) {

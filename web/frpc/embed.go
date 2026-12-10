@@ -5,7 +5,7 @@ package frpc
 import (
 	"embed"
 
-	"github.com/fatedier/frp/assets"
+	"github.com/githuBlijingai/frp-pq/assets"
 )
 
 //go:embed dist

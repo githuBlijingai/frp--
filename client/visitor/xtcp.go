@@ -16,6 +16,7 @@ package visitor
 
 import (
 	"context"
+	"crypto/tls"
 	"errors"
 	"fmt"
 	"io"
@@ -29,14 +30,14 @@ import (
 	quic "github.com/quic-go/quic-go"
 	"golang.org/x/time/rate"
 
-	v1 "github.com/fatedier/frp/pkg/config/v1"
-	"github.com/fatedier/frp/pkg/msg"
-	"github.com/fatedier/frp/pkg/naming"
-	"github.com/fatedier/frp/pkg/nathole"
-	"github.com/fatedier/frp/pkg/transport"
-	netpkg "github.com/fatedier/frp/pkg/util/net"
-	"github.com/fatedier/frp/pkg/util/util"
-	"github.com/fatedier/frp/pkg/util/xlog"
+	v1 "github.com/githuBlijingai/frp-pq/pkg/config/v1"
+	"github.com/githuBlijingai/frp-pq/pkg/msg"
+	"github.com/githuBlijingai/frp-pq/pkg/naming"
+	"github.com/githuBlijingai/frp-pq/pkg/nathole"
+	"github.com/githuBlijingai/frp-pq/pkg/transport"
+	netpkg "github.com/githuBlijingai/frp-pq/pkg/util/net"
+	"github.com/githuBlijingai/frp-pq/pkg/util/util"
+	"github.com/githuBlijingai/frp-pq/pkg/util/xlog"
 )
 
 var ErrNoTunnelSession = errors.New("no tunnel session")
@@ -55,9 +56,16 @@ func (sv *XTCPVisitor) Run() (err error) {
 	sv.ctx, sv.cancel = context.WithCancel(sv.ctx)
 
 	if sv.cfg.Protocol == "kcp" {
+		if sv.cfg.PQAuth != nil {
+			// Post-quantum authentication is only meaningful on the QUIC
+			// data plane. The KCP data plane is unauthenticated and
+			// unencrypted, so refuse the combination rather than silently
+			// downgrade security.
+			return fmt.Errorf("pq auth requires protocol \"quic\", got \"kcp\"")
+		}
 		sv.session = NewKCPTunnelSession()
 	} else {
-		sv.session = NewQUICTunnelSession(sv.clientCfg)
+		sv.session = NewQUICTunnelSession(sv.clientCfg, sv.cfg.PQAuth)
 	}
 
 	if sv.cfg.BindPort > 0 {
@@ -168,9 +176,26 @@ func (sv *XTCPVisitor) handleConn(userConn net.Conn) {
 		xl.Errorf("open tunnel error: %v", err)
 		tunnelErr = err
 
-		// no fallback, just return
+		// no fallback configured, just return
 		if sv.cfg.FallbackTo == "" {
 			return
+		}
+
+		// With post-quantum authentication enabled the default is to refuse:
+		// a relayed connection is not end-to-end authenticated, so silently
+		// using it would defeat the point of pinning. The operator has to opt
+		// in explicitly with pqcOnFailure = "relay".
+		if sv.cfg.PQAuth != nil && sv.cfg.PQCOnFailure != "relay" {
+			xl.Warnf("pq auth: refusing to fall back to %s because the relayed path is not end-to-end authenticated; set pqcOnFailure = \"relay\" to allow it",
+				sv.cfg.FallbackTo)
+			return
+		}
+
+		if sv.cfg.PQAuth != nil {
+			// Make the downgrade loud and auditable: every connection that
+			// leaves the authenticated tunnel is recorded.
+			xl.Warnf("SECURITY DOWNGRADE: pq auth direct tunnel failed, relaying via %s; this connection is NOT end-to-end authenticated: %v",
+				sv.cfg.FallbackTo, err)
 		}
 
 		xl.Debugf("try to transfer connection to visitor: %s", sv.cfg.FallbackTo)
@@ -392,20 +417,34 @@ type QUICTunnelSession struct {
 	mu         sync.RWMutex
 
 	clientCfg *v1.ClientCommonConfig
+	pqAuth    *v1.PQAuthConfig
 }
 
-func NewQUICTunnelSession(clientCfg *v1.ClientCommonConfig) TunnelSession {
+func NewQUICTunnelSession(clientCfg *v1.ClientCommonConfig, pqAuth *v1.PQAuthConfig) TunnelSession {
 	return &QUICTunnelSession{
 		clientCfg: clientCfg,
+		pqAuth:    pqAuth,
 	}
 }
 
 func (qs *QUICTunnelSession) Init(listenConn *net.UDPConn, raddr *net.UDPAddr) error {
-	tlsConfig, err := transport.NewClientTLSConfig("", "", "", raddr.String())
-	if err != nil {
-		return fmt.Errorf("create tls config error: %v", err)
+	var pqAuth *transport.PQAUTH
+	var tlsConfig *tls.Config
+	if qs.pqAuth != nil {
+		var err error
+		pqAuth, err = transport.NewPQAUTH(qs.pqAuth.KeyFile, qs.pqAuth.PeerPin)
+		if err != nil {
+			return fmt.Errorf("create pq auth identity: %v", err)
+		}
+		tlsConfig = pqAuth.ClientTLSConfig()
+	} else {
+		var err error
+		tlsConfig, err = transport.NewClientTLSConfig("", "", "", raddr.String())
+		if err != nil {
+			return fmt.Errorf("create tls config error: %v", err)
+		}
+		tlsConfig.NextProtos = []string{"frp"}
 	}
-	tlsConfig.NextProtos = []string{"frp"}
 	quicConn, err := quic.Dial(context.Background(), listenConn, raddr, tlsConfig,
 		&quic.Config{
 			MaxIdleTimeout:     time.Duration(qs.clientCfg.Transport.QUIC.MaxIdleTimeout) * time.Second,
@@ -414,6 +453,16 @@ func (qs *QUICTunnelSession) Init(listenConn *net.UDPConn, raddr *net.UDPAddr) e
 		})
 	if err != nil {
 		return fmt.Errorf("dial quic error: %v", err)
+	}
+
+	// The in-handshake pin check covers the peer certificate; re-verify the
+	// established session so the group and pin are both confirmed before any
+	// stream is opened.
+	if pqAuth != nil {
+		if err := transport.VerifyState(quicConn.ConnectionState().TLS, pqAuth.Pin()); err != nil {
+			_ = quicConn.CloseWithError(1, "pq auth failed")
+			return fmt.Errorf("pq auth: rejected proxier: %w", err)
+		}
 	}
 	qs.mu.Lock()
 	qs.session = quicConn

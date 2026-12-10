@@ -17,8 +17,8 @@ package validation
 import (
 	"errors"
 
-	v1 "github.com/fatedier/frp/pkg/config/v1"
-	splugin "github.com/fatedier/frp/pkg/plugin/server"
+	v1 "github.com/githuBlijingai/frp-pq/pkg/config/v1"
+	splugin "github.com/githuBlijingai/frp-pq/pkg/plugin/server"
 )
 
 var (

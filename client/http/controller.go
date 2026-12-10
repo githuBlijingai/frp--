@@ -24,11 +24,11 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/fatedier/frp/client/configmgmt"
-	"github.com/fatedier/frp/client/http/model"
-	"github.com/fatedier/frp/client/proxy"
-	httppkg "github.com/fatedier/frp/pkg/util/http"
-	"github.com/fatedier/frp/pkg/util/jsonx"
+	"github.com/githuBlijingai/frp-pq/client/configmgmt"
+	"github.com/githuBlijingai/frp-pq/client/http/model"
+	"github.com/githuBlijingai/frp-pq/client/proxy"
+	httppkg "github.com/githuBlijingai/frp-pq/pkg/util/http"
+	"github.com/githuBlijingai/frp-pq/pkg/util/jsonx"
 )
 
 // Controller handles HTTP API requests for frpc.

@@ -26,13 +26,13 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/fatedier/frp/pkg/auth"
-	v1 "github.com/fatedier/frp/pkg/config/v1"
-	"github.com/fatedier/frp/pkg/msg"
-	plugin "github.com/fatedier/frp/pkg/plugin/server"
-	"github.com/fatedier/frp/server/controller"
-	"github.com/fatedier/frp/server/proxy"
-	"github.com/fatedier/frp/server/registry"
+	"github.com/githuBlijingai/frp-pq/pkg/auth"
+	v1 "github.com/githuBlijingai/frp-pq/pkg/config/v1"
+	"github.com/githuBlijingai/frp-pq/pkg/msg"
+	plugin "github.com/githuBlijingai/frp-pq/pkg/plugin/server"
+	"github.com/githuBlijingai/frp-pq/server/controller"
+	"github.com/githuBlijingai/frp-pq/server/proxy"
+	"github.com/githuBlijingai/frp-pq/server/registry"
 )
 
 func TestControlPendingReplacementFinishesWithoutStarting(t *testing.T) {

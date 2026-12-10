@@ -19,7 +19,7 @@ import (
 	"fmt"
 	"slices"
 
-	v1 "github.com/fatedier/frp/pkg/config/v1"
+	v1 "github.com/githuBlijingai/frp-pq/pkg/config/v1"
 )
 
 func ValidateVisitorConfigurer(c v1.VisitorConfigurer) error {
@@ -57,6 +57,26 @@ func validateVisitorBaseConfig(c *v1.VisitorBaseConfig) error {
 func validateXTCPVisitorConfig(c *v1.XTCPVisitorConfig) error {
 	if !slices.Contains([]string{"kcp", "quic"}, c.Protocol) {
 		return fmt.Errorf("protocol should be kcp or quic")
+	}
+	if c.PQAuth != nil {
+		if c.Protocol != "quic" {
+			return errors.New("pqAuth requires protocol \"quic\": the kcp data plane is neither encrypted nor authenticated")
+		}
+		if err := validatePQAuthConfig(c.PQAuth); err != nil {
+			return err
+		}
+		switch c.PQCOnFailure {
+		case "", "strict":
+		case "relay":
+			// A relay fallback is only meaningful when one is configured.
+			if c.FallbackTo == "" {
+				return errors.New("pqcOnFailure \"relay\" requires fallbackTo to name the relay visitor")
+			}
+		default:
+			return fmt.Errorf("pqcOnFailure must be \"strict\" or \"relay\", got %q", c.PQCOnFailure)
+		}
+	} else if c.PQCOnFailure != "" {
+		return errors.New("pqcOnFailure requires pqAuth")
 	}
 	return nil
 }
