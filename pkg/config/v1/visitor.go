@@ -152,6 +152,11 @@ type XTCPVisitorConfig struct {
 
 	// NatTraversal configuration for NAT traversal
 	NatTraversal *NatTraversalConfig `json:"natTraversal,omitempty"`
+
+	// PQAuth enables mutual authentication of the QUIC data plane. When set,
+	// the visitor presents its own Ed25519 key and accepts the proxier only
+	// if the proxier presents the pinned key.
+	PQAuth *PQAuthConfig `json:"pqAuth,omitempty"`
 }
 
 func (c *XTCPVisitorConfig) Complete() {
@@ -167,5 +172,9 @@ func (c *XTCPVisitorConfig) Clone() VisitorConfigurer {
 	out := *c
 	out.VisitorBaseConfig = c.VisitorBaseConfig.Clone()
 	out.NatTraversal = c.NatTraversal.Clone()
+	if c.PQAuth != nil {
+		pq := *c.PQAuth
+		out.PQAuth = &pq
+	}
 	return &out
 }

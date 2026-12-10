@@ -17,6 +17,7 @@
 package proxy
 
 import (
+	"crypto/tls"
 	"io"
 	"net"
 	"reflect"
@@ -181,12 +182,26 @@ func (pxy *XTCPProxy) listenByQUIC(listenConn *net.UDPConn, _ *net.UDPAddr, star
 	xl := pxy.xl
 	defer listenConn.Close()
 
-	tlsConfig, err := transport.NewServerTLSConfig("", "", "")
-	if err != nil {
-		xl.Warnf("create tls config error: %v", err)
-		return
+	var tlsConfig *tls.Config
+	var pqAuth *transport.PQAUTH
+	if pxy.cfg.PQAuth != nil {
+		var err error
+		pqAuth, err = transport.NewPQAUTH(pxy.cfg.PQAuth.KeyFile, pxy.cfg.PQAuth.PeerPin)
+		if err != nil {
+			xl.Errorf("create pq auth identity: %v", err)
+			return
+		}
+		tlsConfig = pqAuth.ServerTLSConfig()
+		xl.Infof("pq auth enabled, local fingerprint %s", pqAuth.Fingerprint())
+	} else {
+		var err error
+		tlsConfig, err = transport.NewServerTLSConfig("", "", "")
+		if err != nil {
+			xl.Warnf("create tls config error: %v", err)
+			return
+		}
+		tlsConfig.NextProtos = []string{"frp"}
 	}
-	tlsConfig.NextProtos = []string{"frp"}
 	quicListener, err := quic.Listen(listenConn, tlsConfig,
 		&quic.Config{
 			MaxIdleTimeout:     time.Duration(pxy.clientCfg.Transport.QUIC.MaxIdleTimeout) * time.Second,
@@ -203,6 +218,17 @@ func (pxy *XTCPProxy) listenByQUIC(listenConn *net.UDPConn, _ *net.UDPAddr, star
 	if err != nil {
 		xl.Errorf("quic accept connection error: %v", err)
 		return
+	}
+
+	// The in-handshake pin check can run before the client CertificateVerify
+	// is processed, so re-verify the established session. This is the check
+	// that actually binds the QUIC stream to the pinned visitor key.
+	if pqAuth != nil {
+		if err := transport.VerifyState(c.ConnectionState().TLS, pqAuth.Pin()); err != nil {
+			xl.Errorf("pq auth: rejected visitor on established session: %v", err)
+			_ = c.CloseWithError(1, "pq auth failed")
+			return
+		}
 	}
 	for {
 		stream, err := c.AcceptStream(pxy.ctx)

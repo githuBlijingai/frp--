@@ -58,5 +58,13 @@ func validateXTCPVisitorConfig(c *v1.XTCPVisitorConfig) error {
 	if !slices.Contains([]string{"kcp", "quic"}, c.Protocol) {
 		return fmt.Errorf("protocol should be kcp or quic")
 	}
+	if c.PQAuth != nil {
+		if c.Protocol != "quic" {
+			return errors.New("pqAuth requires protocol \"quic\": the kcp data plane is neither encrypted nor authenticated")
+		}
+		if err := validatePQAuthConfig(c.PQAuth); err != nil {
+			return err
+		}
+	}
 	return nil
 }
