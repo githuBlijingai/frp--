@@ -203,5 +203,46 @@ impostor visitor is rejected by the proxier pin; a peer that skips pinning
 entirely is rejected once the session is established; a classical-only peer
 cannot complete; an incomplete config is refused.
 
-Not covered: a live end-to-end run with two real `frpc` processes. That needs
-a STUN-reachable network and remains to be done before release.
+### End-to-end run
+
+Two real `frpc` processes and one `frps` were run on this host:
+
+1. NAT hole punching succeeded (`establishing nat hole connection successful`,
+   EasyNAT / cone NAT).
+2. `pq auth enabled, local fingerprint ceace0519...` appeared on the proxier.
+3. A probe wrote `hello-e2e` to the visitor port and received
+   `ECHO:hello-e2e` — the full path QUIC → authenticated tunnel → local
+   service → back worked.
+4. With the visitor pin replaced by 64 `a`s the same probe was refused, and the
+   visitor log recorded
+   `pq auth: peer public key pin mismatch: got ceace0519... want aaaa...`.
+
+### Ciphertext verification
+
+Selecting a cipher suite is not the same as encrypting bytes, so the wire was
+inspected directly. Both directions of a data-plane handshake were captured at
+the byte level, and a unique marker was written as application data:
+
+```
+version      = 0x0304 (TLS 1.3)
+key exchange = X25519MLKEM768 (hybrid post-quantum)
+cipher suite = 0x1301
+server->client bytes = 1847
+client->server bytes = 1991
+RESULT: plaintext marker absent in BOTH directions -- data is encrypted
+last 24 bytes client->server: 1703030013dbff3856fc90ff8bfc19ca59a0eb21b5dc2cc1
+```
+
+`0x17 0x03 0x03 0x00 0x13` is an application-data record header followed by 19
+bytes of ciphertext; no readable text is present. A TLS 1.3 key log was also
+written successfully (4 traffic secrets), which confirms the handshake was
+genuine rather than a stub.
+
+The kcp path was confirmed plaintext by reading the dependency rather than by
+capturing: `kcp-go`'s `UDPSession` switches on the block cipher and
+`case nil:` performs no transformation, so the send buffer goes out as-is.
+frp passes `nil` there. This is why `pqAuth` rejects `protocol = "kcp"`.
+
+Not covered: hole punching across two different public networks (symmetric
+NAT, corporate firewalls). The run above used a cone NAT on one host, so the
+authentication logic is proven but the network matrix is not exhaustive.

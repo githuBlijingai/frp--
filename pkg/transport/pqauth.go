@@ -374,3 +374,26 @@ func loadOrCreateEd25519Key(path string) (ed25519.PrivateKey, error) {
 	}
 	return priv, nil
 }
+
+// PQCurveName returns a human readable name for a negotiated curve, so logs
+// and operator tools can state which key exchange was actually used.
+func PQCurveName(id tls.CurveID) string {
+	switch id {
+	case tls.X25519MLKEM768:
+		return "X25519MLKEM768 (hybrid post-quantum)"
+	case tls.SecP256r1MLKEM768:
+		return "SecP256r1MLKEM768 (hybrid post-quantum)"
+	case tls.SecP384r1MLKEM1024:
+		return "SecP384r1MLKEM1024 (hybrid post-quantum)"
+	case tls.X25519:
+		return "X25519 (classical, NOT post-quantum)"
+	case tls.CurveP256:
+		return "P-256 (classical, NOT post-quantum)"
+	case tls.CurveP384:
+		return "P-384 (classical, NOT post-quantum)"
+	case tls.CurveP521:
+		return "P-521 (classical, NOT post-quantum)"
+	default:
+		return fmt.Sprintf("curve id %d", id)
+	}
+}
