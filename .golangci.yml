@@ -105,7 +105,7 @@ formatters:
       sections:
       - standard
       - default
-      - prefix(github.com/fatedier/frp/)
+      - prefix(github.com/githuBlijingai/frp-pq/)
   exclusions:
     generated: lax
     paths:

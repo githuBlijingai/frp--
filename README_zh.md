@@ -1,10 +1,29 @@
-# frp
+# frp-pq
 
-[![Build Status](https://circleci.com/gh/fatedier/frp.svg?style=shield)](https://circleci.com/gh/fatedier/frp)
-[![GitHub release](https://img.shields.io/github/tag/fatedier/frp.svg?label=release)](https://github.com/fatedier/frp/releases)
-[![GitHub Releases Stats](https://img.shields.io/github/downloads/fatedier/frp/total.svg?logo=github)](https://somsubhra.github.io/github-release-stats/?username=fatedier&repository=frp)
+[![GitHub release](https://img.shields.io/github/v/release/githuBlijingai/frp--?label=release&color=blue)](https://github.com/githuBlijingai/frp--/releases/latest)
+[![Go Reference](https://pkg.go.dev/badge/github.com/githuBlijingai/frp-pq.svg)](https://pkg.go.dev/github.com/githuBlijingai/frp-pq)
 
 [README](README.md) | [中文文档](README_zh.md)
+
+> ## ⚠️ frp-pq — frp 的加固分支
+>
+> **frp-pq** 是 [fatedier/frp](https://github.com/fatedier/frp) 的分支，为 xtcp
+> 数据面补齐 **双向身份认证** 与 **固定公钥的后量子密钥交换**。上游对这部分流量
+> 只加密、不校验对端身份。
+>
+> * Go module：`github.com/githuBlijingai/frp-pq`
+> * 新增 frpc 配置段：`pqAuth`、`pqcOnFailure`
+> * `pqAuth` 要求 `type = "xtcp"` 且 `protocol = "quic"`
+> * 对端必须同样运行 frp-pq，上游 frpc 无法满足固定公钥校验
+> * 默认不启用：不配置 `pqAuth` 时行为与上游一致
+>
+> 二进制名称仍是 `frpc` 与 `frps`，现有脚本和 systemd 单元无需修改。
+>
+> 部署前请先读 [doc/design/pq-xtcp-quickstart.md](doc/design/pq-xtcp-quickstart.md)，
+> 设计原理见 [doc/design/pq-xtcp-auth.md](doc/design/pq-xtcp-auth.md)。
+>
+> frp 本身的全部功劳属于 [fatedier](https://github.com/fatedier) 与上游贡献者。
+> 本分支是新增，不是替代。
 
 frp 是一个专注于内网穿透的高性能的反向代理应用，支持 TCP、UDP、HTTP、HTTPS 等多种协议，且支持 P2P 通信。可以将内网服务以安全、便捷的方式通过具有公网 IP 节点的中转暴露到公网。
 
@@ -87,14 +106,14 @@ v2 的构想是基于我多年在云原生领域，特别是在 K8s 和 ServiceM
 
 frp 是一个免费且开源的项目，我们欢迎任何人为其开发和进步贡献力量。
 
-* 在使用过程中出现任何问题，可以通过 [issues](https://github.com/fatedier/frp/issues) 来反馈。
+* 在使用过程中出现任何问题，frp 本身的问题请通过 [upstream issues](https://github.com/fatedier/frp/issues) 反馈；frp-pq 特有的行为请在本仓库提 issue。
 * Bug 的修复可以直接提交 Pull Request 到 dev 分支。
 * 如果是增加新的功能特性，请先创建一个 issue 并做简单描述以及大致的实现方法，提议被采纳后，就可以创建一个实现新特性的 Pull Request。
 * 欢迎对说明文档做出改善，帮助更多的人使用 frp，特别是英文文档。
 * 贡献代码请提交 PR 至 dev 分支，master 分支仅用于发布稳定可用版本。
 * 如果你有任何其他方面的问题或合作，欢迎发送邮件至 fatedier@gmail.com 。
 
-**提醒：和项目相关的问题请在 [issues](https://github.com/fatedier/frp/issues) 中反馈，这样方便其他有类似问题的人可以快速查找解决方法，并且也避免了我们重复回答一些问题。**
+**提醒：和 frp 本身相关的问题请在 [upstream issues](https://github.com/fatedier/frp/issues) 中反馈；frp-pq 特有的问题请在本仓库提 issue。**
 
 ## 关联项目
 
